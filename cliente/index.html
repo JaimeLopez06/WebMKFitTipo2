@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="description" content="Accede a tus citas y habla con tu entrenador en MK Fit Training.">
+  <title>Área clientes | MK Fit Training</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script type="module" src="../js/cliente.js"></script>
+</head>
+<body>
+  <main class="client-page">
+    <div class="container">
+      <header class="client-header">
+        <a class="brand" href="../index.html" aria-label="Volver a MK Fit Training">
+          <span class="brand-mark">MK<span>.</span></span>
+          <span class="brand-copy"><strong>FIT TRAINING</strong><small>ENTRENAMIENTO PERSONAL</small></span>
+        </a>
+        <a class="client-home-link" href="../index.html">Volver a la web <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <section class="client-intro">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Área privada</p>
+        <h1>Tu progreso,<br><span>más cerca.</span></h1>
+      </section>
+
+      <p class="client-status" id="client-status" role="status" aria-live="polite"></p>
+
+      <section class="client-card client-setup" id="setup-notice" hidden>
+        <p class="eyebrow">Conexión pendiente</p>
+        <h2>Falta conectar Supabase</h2>
+        <p>Configura el proyecto para habilitar el acceso de clientes. Sigue los pasos de <a href="CONFIGURACION.md">la guía de configuración</a>.</p>
+      </section>
+
+      <section class="client-card client-login" id="login-view">
+        <div>
+          <p class="eyebrow">Bienvenido/a</p>
+          <h2>Accede a tu espacio.</h2>
+          <p>El administrador te facilitará una cuenta y una contraseña para entrar.</p>
+        </div>
+        <form class="client-form" id="login-form">
+          <label for="login-email">Correo electrónico
+            <input id="login-email" name="email" type="email" autocomplete="username" required maxlength="254" placeholder="tu@email.com">
+          </label>
+          <label for="login-password">Contraseña
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <button class="button" type="submit">Iniciar sesión <span aria-hidden="true">↗</span></button>
+          <button class="client-text-button" id="reset-password" type="button">He olvidado mi contraseña</button>
+        </form>
+        <div class="client-admin-notice" id="admin-notice" hidden>
+          <p>La cuenta administradora gestiona usuarios desde el panel de Supabase, no desde el portal.</p>
+          <button class="client-secondary-button" id="admin-sign-out" type="button">Cerrar sesión</button>
+        </div>
+      </section>
+
+      <section class="client-card client-password-reset" id="password-reset-view" hidden>
+        <div>
+          <p class="eyebrow">Seguridad de la cuenta</p>
+          <h2>Elige una contraseña nueva.</h2>
+        </div>
+        <form class="client-form" id="password-reset-form">
+          <label for="new-password">Nueva contraseña
+            <input id="new-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+          </label>
+          <label for="confirm-password">Confirma la contraseña
+            <input id="confirm-password" name="confirmation" type="password" autocomplete="new-password" minlength="8" required>
+          </label>
+          <button class="button" type="submit">Guardar contraseña <span aria-hidden="true">↗</span></button>
+        </form>
+      </section>
+
+      <section class="client-dashboard" id="dashboard-view" hidden>
+        <header class="client-dashboard-header">
+          <div>
+            <p class="eyebrow" id="account-role">Tu espacio MK Fit</p>
+            <h2>Hola, <span id="account-name">!</span></h2>
+            <p class="client-dashboard-subtitle" id="dashboard-subtitle">Consulta tus próximas sesiones y habla con tu entrenador.</p>
+          </div>
+          <button class="client-secondary-button" id="sign-out" type="button">Cerrar sesión</button>
+        </header>
+
+        <section class="trainer-overview" id="trainer-overview" aria-label="Resumen del entrenador" hidden>
+          <article class="trainer-stat">
+            <span>CLIENTES</span>
+            <strong id="trainer-client-count">0</strong>
+            <small>En tu seguimiento</small>
+          </article>
+          <article class="trainer-stat">
+            <span>CITAS DEL MES</span>
+            <strong id="trainer-appointment-count">0</strong>
+            <small id="trainer-month-label">En agenda</small>
+          </article>
+          <article class="trainer-stat">
+            <span>CLIENTES CON CITA</span>
+            <strong id="trainer-active-client-count">0</strong>
+            <small>Este mes</small>
+          </article>
+        </section>
+
+        <div class="client-dashboard-grid">
+          <section class="client-card calendar-card" aria-labelledby="calendar-title">
+            <div class="client-section-heading">
+              <div>
+                <p class="eyebrow" id="calendar-eyebrow">Planificación</p>
+                <h2 id="calendar-title">Tus citas</h2>
+              </div>
+              <div class="calendar-controls">
+                <button class="client-icon-button" id="previous-month" type="button" aria-label="Mes anterior">←</button>
+                <p id="calendar-month" aria-live="polite"></p>
+                <button class="client-icon-button" id="next-month" type="button" aria-label="Mes siguiente">→</button>
+              </div>
+            </div>
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+            </div>
+            <div class="calendar-grid" id="calendar-grid" aria-label="Calendario de citas"></div>
+            <div class="client-agenda">
+              <h3 id="agenda-title">Citas del día</h3>
+              <ul class="appointment-list" id="appointment-list"></ul>
+            </div>
+          </section>
+
+          <form class="client-card client-form appointment-form" id="appointment-form" hidden>
+            <div>
+              <p class="eyebrow">Planificación</p>
+              <h3>Añadir una cita</h3>
+              <p class="trainer-card-description">Asigna una sesión a un cliente y aparecerá en su calendario.</p>
+            </div>
+            <label for="appointment-client">Cliente
+              <select id="appointment-client" name="client_id" required></select>
+            </label>
+            <label for="appointment-title">Actividad
+              <input id="appointment-title" name="title" type="text" required maxlength="120" placeholder="Entrenamiento personal">
+            </label>
+            <div class="client-form-row">
+              <label for="appointment-start">Empieza
+                <input id="appointment-start" name="starts_at" type="datetime-local" required>
+              </label>
+              <label for="appointment-end">Termina
+                <input id="appointment-end" name="ends_at" type="datetime-local" required>
+              </label>
+            </div>
+            <label for="appointment-notes">Nota (opcional)
+              <textarea id="appointment-notes" name="notes" rows="2" maxlength="500" placeholder="Lugar u otra información"></textarea>
+            </label>
+            <button class="button" type="submit">Guardar cita <span aria-hidden="true">↗</span></button>
+          </form>
+
+          <section class="client-card chat-card" aria-labelledby="chat-section-title">
+            <div class="chat-card-heading">
+              <div>
+                <p class="eyebrow" id="chat-eyebrow">Seguimiento personal</p>
+                <h2 id="chat-section-title">Mensajes</h2>
+              </div>
+            </div>
+            <div class="trainer-inbox-layout" id="trainer-inbox-layout">
+              <aside class="trainer-inbox" id="trainer-inbox" aria-label="Bandeja de conversaciones" hidden>
+                <div class="trainer-inbox-heading">
+                  <div>
+                    <h3>Conversaciones</h3>
+                    <p id="inbox-summary">Selecciona un cliente</p>
+                  </div>
+                  <span class="inbox-total-unread" id="inbox-total-unread" aria-label="Mensajes sin leer" hidden></span>
+                </div>
+                <p class="trainer-inbox-status" id="trainer-inbox-status" role="status" aria-live="polite"></p>
+                <ul class="conversation-list" id="conversation-list"></ul>
+              </aside>
+              <section class="chat-conversation" aria-labelledby="chat-title">
+                <header class="chat-conversation-header">
+                  <div>
+                    <h3 id="chat-title">Elige una conversación</h3>
+                    <p id="chat-subtitle">Selecciona un cliente para ver sus mensajes.</p>
+                  </div>
+                  <button class="client-text-button" id="refresh-chat" type="button">Actualizar</button>
+                </header>
+                <p class="chat-status" id="chat-status" role="status" aria-live="polite"></p>
+                <p class="chat-empty" id="chat-empty">Selecciona un cliente para abrir la conversación.</p>
+                <ol class="chat-messages" id="chat-messages" aria-live="polite" aria-relevant="additions"></ol>
+                <form class="client-form chat-form" id="chat-form" hidden>
+                  <label class="visually-hidden" for="chat-message">Escribe un mensaje</label>
+                  <textarea id="chat-message" name="content" rows="2" maxlength="2000" required placeholder="Escribe un mensaje…"></textarea>
+                  <button class="button" type="submit">Enviar <span aria-hidden="true">↗</span></button>
+                </form>
+              </section>
+            </div>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

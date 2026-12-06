@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="description" content="Solicita tu primera valoración gratuita de entrenamiento personal en MK Fit Training.">
+  <title>Contacto y primera cita | MK Fit Training</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="MK Fit Training, inicio"><span class="brand-mark">MK<span>.</span></span><span class="brand-copy"><strong>FIT TRAINING</strong><small>ENTRENAMIENTO PERSONAL</small></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="menu-toggle-label">Menú</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Navegación principal">
+        <a href="entrenamiento.html">Entrenamiento</a>
+        <a href="entrenador.html">El entrenador</a>
+        <a href="opiniones.html">Opiniones</a>
+        <a class="portal-link" href="cliente/index.html">Área clientes <span aria-hidden="true">↗</span></a>
+        <a class="button button-small" href="contacto.html" aria-current="page">Solicitar primera cita</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="inner-hero">
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Primera valoración gratuita</p>
+        <h1>Empezamos con<br><span>una conversación.</span></h1>
+        <p>Cuéntame qué buscas. Hablamos de tus objetivos y vemos juntos cómo ayudarte a avanzar.</p>
+      </div>
+    </section>
+
+    <section class="contact-section section-pad" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <p class="eyebrow">Tu primer paso</p>
+          <h2 id="contact-title">Cuéntame qué te gustaría<br><span>conseguir.</span></h2>
+          <p>Rellena el formulario y prepararé tu solicitud para que puedas enviarla desde tu aplicación de correo.</p>
+          <div class="contact-detail"><span class="detail-icon" aria-hidden="true">↗</span><p><small>LLÁMAME O ESCRÍBEME</small><a href="tel:+34681243900">+34 681 24 39 00</a><a href="mailto:milikito98@gmail.com">milikito98@gmail.com</a></p></div>
+          <div class="contact-detail"><span class="detail-icon" aria-hidden="true">⌖</span><p><small>ESTAMOS EN</small><span>Calle de la Caléndula, 93<br>Alcobendas, Madrid</span><a class="map-link" href="https://maps.app.goo.gl/GmRCirUzKpxwcGWC9" target="_blank" rel="noopener noreferrer">Cómo llegar <span aria-hidden="true">↗</span></a></p></div>
+          <p class="hours-note">L–V 6:00–23:00 · S 8:00–15:30 · Domingo cerrado</p>
+        </div>
+        <form class="contact-form reveal" id="contact-form" action="mailto:milikito98@gmail.com" method="post" enctype="text/plain">
+          <div class="form-heading"><span>VALORACIÓN GRATUITA</span><span>01 — 05</span></div>
+          <div class="form-row">
+            <label for="name">¿Cómo te llamas? <span aria-hidden="true">*</span>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Tu nombre" required maxlength="100">
+            </label>
+            <label for="phone">Teléfono / WhatsApp
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+34 600 000 000" maxlength="30">
+            </label>
+          </div>
+          <label for="email">Email
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="tu@email.com" maxlength="254">
+          </label>
+          <p class="field-hint" id="contact-hint">Déjanos al menos un medio de contacto: teléfono o email.</p>
+          <label for="modality">¿Dónde prefieres entrenar? <span aria-hidden="true">*</span>
+            <select id="modality" name="modality" required>
+              <option value="" selected disabled>Elige una modalidad</option>
+              <option value="Gimnasio particular">Gimnasio particular</option>
+              <option value="Entrenamiento a domicilio">Entrenamiento a domicilio</option>
+              <option value="Me gustaría consultarlo">Me gustaría consultarlo</option>
+            </select>
+          </label>
+          <label for="goal">¿Qué te gustaría conseguir? <span aria-hidden="true">*</span>
+            <select id="goal" name="goal" required>
+              <option value="" selected disabled>Elige tu objetivo principal</option>
+              <option value="Perder grasa y mejorar composición corporal">Perder grasa y mejorar composición corporal</option>
+              <option value="Ganar fuerza y masa muscular">Ganar fuerza y masa muscular</option>
+              <option value="Mejorar salud, movilidad y bienestar">Mejorar salud, movilidad y bienestar</option>
+              <option value="Mejorar rendimiento deportivo">Mejorar rendimiento deportivo</option>
+              <option value="Readaptación y recuperación">Readaptación y recuperación</option>
+              <option value="Otro / quiero comentarlo">Otro / quiero comentarlo</option>
+            </select>
+          </label>
+          <label for="message">Cuéntame un poco más <span aria-hidden="true">*</span>
+            <textarea id="message" name="message" rows="3" placeholder="Tu experiencia, disponibilidad o cualquier duda…" required maxlength="1500"></textarea>
+          </label>
+          <label class="consent" for="privacy">
+            <input id="privacy" name="privacy" type="checkbox" required>
+            <span>He leído la información de privacidad y acepto que me contacten sobre esta solicitud. <a href="#privacidad">Más información</a>.</span>
+          </label>
+          <button class="button form-submit" type="submit">Preparar mi solicitud <span aria-hidden="true">↗</span></button>
+          <p class="form-feedback" id="form-feedback" aria-live="polite" role="status"></p>
+          <p class="form-note">Al continuar, se abrirá tu aplicación de correo con el mensaje preparado. Tú decides si enviarlo.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="privacidad">
+    <div class="container footer-main">
+      <a class="brand footer-brand" href="index.html" aria-label="MK Fit Training, inicio"><span class="brand-mark">MK<span>.</span></span><span class="brand-copy"><strong>FIT TRAINING</strong><small>ENTRENAMIENTO PERSONAL</small></span></a>
+      <p class="footer-tagline">Más fuerza para tu vida.<br><span>Un entrenamiento cada vez.</span></p>
+      <div class="footer-links"><a href="entrenamiento.html">Entrenamiento</a><a href="entrenador.html">El entrenador</a><a href="opiniones.html">Opiniones</a><a href="contacto.html" aria-current="page">Contacto</a><a href="cliente/index.html">Área clientes <span aria-hidden="true">↗</span></a></div>
+      <div class="footer-address"><p>Alcobendas · La Moraleja<br>Madrid norte</p><a href="tel:+34681243900">+34 681 24 39 00</a><a href="mailto:milikito98@gmail.com">milikito98@gmail.com</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="current-year">2026</span> MK Fit Training</span><p>Privacidad: esta web no almacena datos; el formulario abre un correo. Completar aviso legal y política de privacidad antes de publicar.</p><a href="index.html">Inicio ↑</a></div>
+  </footer>
+</body>
+</html>
