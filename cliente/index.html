@@ -53,7 +53,7 @@
           <button class="client-text-button" id="reset-password" type="button">He olvidado mi contraseña</button>
         </form>
         <div class="client-admin-notice" id="admin-notice" hidden>
-          <p>La cuenta administradora gestiona usuarios desde el panel de Supabase, no desde el portal.</p>
+          <p>Esta cuenta no tiene acceso al portal.</p>
           <button class="client-secondary-button" id="admin-sign-out" type="button">Cerrar sesión</button>
         </div>
       </section>
@@ -102,7 +102,29 @@
           </article>
         </section>
 
-        <div class="client-dashboard-grid">
+        <section class="client-card admin-user-card" id="admin-user-panel" aria-labelledby="admin-user-title" hidden>
+          <div>
+            <p class="eyebrow">Administración</p>
+            <h2 id="admin-user-title">Crear cuenta de cliente</h2>
+            <p class="trainer-card-description">Crea el acceso y comparte la contraseña inicial con el cliente de forma segura.</p>
+          </div>
+          <form class="client-form admin-client-form" id="admin-client-form">
+            <label for="new-client-name">Nombre completo
+              <input id="new-client-name" name="full_name" type="text" autocomplete="name" required maxlength="100">
+            </label>
+            <label for="new-client-email">Correo electrónico
+              <input id="new-client-email" name="email" type="email" autocomplete="email" required maxlength="254">
+            </label>
+            <label for="new-client-password">Contraseña inicial
+              <input id="new-client-password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128">
+            </label>
+            <p class="admin-form-hint">Usa una contraseña temporal única de al menos 8 caracteres. No la reutilices ni la incluyas en mensajes sin proteger.</p>
+            <p class="admin-form-status" id="admin-client-status" role="status" aria-live="polite"></p>
+            <button class="button" type="submit">Crear cliente <span aria-hidden="true">↗</span></button>
+          </form>
+        </section>
+
+        <div class="client-dashboard-grid" id="client-dashboard-grid">
           <section class="client-card calendar-card" aria-labelledby="calendar-title">
             <div class="client-section-heading">
               <div>

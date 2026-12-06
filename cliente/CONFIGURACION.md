@@ -14,19 +14,30 @@ La clave pública se puede usar en el navegador; las políticas de la base de da
 
 Si el proyecto ya estaba creado, vuelve a ejecutar el `supabase/schema.sql` actualizado para habilitar la bandeja del entrenador, los contadores de mensajes sin leer y el marcado de conversaciones leídas.
 
-## 2. Cerrar el registro público y crear cuentas
+## 2. Crear el administrador
 
 1. En Supabase, abre **Authentication → Settings** y desactiva **Allow new users to sign up**. El portal no tiene registro público.
-2. En **Authentication → Users**, el administrador crea cada cuenta de cliente con su correo y contraseña. La web crea automáticamente el perfil con rol `client`.
-3. En **SQL Editor**, guarda el nombre que verá el entrenador en el calendario y el chat (repite la consulta para cada cliente):
+2. En **Authentication → Users**, crea la cuenta `admin@gmail.com` con una contraseña segura y única. No uses `admin` como contraseña, ni siquiera para pruebas.
+3. En **SQL Editor**, cambia el perfil creado automáticamente al rol de administrador:
 
    ```sql
    update public.profiles
-   set full_name = 'Nombre del cliente'
-   where id = (select id from auth.users where email = 'cliente@ejemplo.com');
+   set role = 'admin', full_name = 'Administrador'
+   where id = (select id from auth.users where email = 'admin@gmail.com');
    ```
 
-4. Para crear la cuenta del entrenador, añádela del mismo modo y luego, en **SQL Editor**, asigna el rol `trainer` (sustituye correo y nombre):
+4. Desde la raíz del proyecto, inicia sesión y vincula Supabase CLI al proyecto; sustituye el identificador por el **Project ref** que aparece en la URL del proyecto:
+
+   ```powershell
+   supabase login
+   supabase link --project-ref TU_PROJECT_REF
+   supabase functions deploy admin-create-client
+   ```
+
+   La función usa las variables seguras del entorno de Supabase. No copies una clave `service_role` a la web ni a sus archivos.
+
+5. Inicia sesión en el portal con la cuenta administradora. Aparecerá el formulario para crear cuentas de clientes. El perfil de cada cuenta nueva se crea automáticamente con el rol `client`.
+6. Para crear la cuenta del entrenador, añádela desde **Authentication → Users** y, en **SQL Editor**, asigna el rol `trainer` (sustituye correo y nombre):
 
    ```sql
    update public.profiles
@@ -34,11 +45,11 @@ Si el proyecto ya estaba creado, vuelve a ejecutar el `supabase/schema.sql` actu
    where id = (select id from auth.users where email = 'entrenador@ejemplo.com');
    ```
 
-5. El entrenador inicia sesión en esta página. Puede consultar clientes, añadir citas y conversar con ellos. El cliente solo puede consultar sus citas y sus mensajes.
+7. El entrenador inicia sesión en esta página. Puede consultar clientes, añadir citas y conversar con ellos. El cliente solo puede consultar sus citas y sus mensajes.
 
-Las cuentas nuevas son clientes por defecto. El rol `admin` sirve para administración desde Supabase; no da acceso al calendario ni al chat del portal. Comunica las contraseñas iniciales de forma segura y pide a cada usuario que las cambie.
+El administrador solo puede crear clientes desde el formulario. La Edge Function valida la sesión y el rol `admin` en el servidor antes de usar la API privilegiada de Supabase. Usa contraseñas temporales únicas y compártelas de forma segura; pide a cada usuario que las cambie.
 
-## 3. Probarlo
+## 3. Probar el portal
 
 Sirve la carpeta del proyecto desde un servidor local (los módulos de JavaScript no funcionan correctamente abriendo el HTML como `file://`). Desde la raíz del proyecto puedes ejecutar:
 

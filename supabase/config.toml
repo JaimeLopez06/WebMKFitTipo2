@@ -1,0 +1,4 @@
+project_id = "mk-fit-training"
+
+[functions.admin-create-client]
+verify_jwt = true

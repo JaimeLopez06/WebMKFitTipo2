@@ -12,9 +12,13 @@ const elements = {
   adminNotice: document.querySelector("#admin-notice"),
   adminSignOut: document.querySelector("#admin-sign-out"),
   dashboard: document.querySelector("#dashboard-view"),
+  dashboardGrid: document.querySelector("#client-dashboard-grid"),
   dashboardSubtitle: document.querySelector("#dashboard-subtitle"),
   accountName: document.querySelector("#account-name"),
   accountRole: document.querySelector("#account-role"),
+  adminUserPanel: document.querySelector("#admin-user-panel"),
+  adminClientForm: document.querySelector("#admin-client-form"),
+  adminClientStatus: document.querySelector("#admin-client-status"),
   trainerOverview: document.querySelector("#trainer-overview"),
   trainerClientCount: document.querySelector("#trainer-client-count"),
   trainerAppointmentCount: document.querySelector("#trainer-appointment-count"),
@@ -84,6 +88,7 @@ if (configured) {
   };
 
   const isTrainer = () => state.profile?.role === "trainer";
+  const isAdmin = () => state.profile?.role === "admin";
   const activeClientId = () => isTrainer() ? state.selectedClientId : state.profile?.id;
   const setChatStatus = (message, isError = false) => {
     elements.chatStatus.textContent = message;
@@ -534,8 +539,8 @@ if (configured) {
       setDashboardVisible(false);
       return;
     }
-    if (!["client", "trainer"].includes(profile.role)) {
-      statusMessage("Esta cuenta administra usuarios desde Supabase y no tiene acceso al portal de clientes.");
+    if (!["client", "trainer", "admin"].includes(profile.role)) {
+      statusMessage("Esta cuenta no tiene acceso al portal.");
       document.querySelector(".client-page").classList.remove("is-trainer");
       elements.dashboard.classList.remove("is-trainer");
       elements.trainerOverview.hidden = true;
@@ -547,13 +552,19 @@ if (configured) {
 
     state.profile = profile;
     const trainer = isTrainer();
+    const admin = isAdmin();
     elements.accountName.textContent = profile.full_name || session.user.email || "!";
-    elements.accountRole.textContent = trainer ? "Panel del entrenador" : "Tu espacio MK Fit";
+    elements.accountRole.textContent = trainer ? "Panel del entrenador" : admin ? "Panel de administración" : "Tu espacio MK Fit";
     elements.dashboardSubtitle.textContent = trainer
       ? "Gestiona clientes, citas y conversaciones desde un solo lugar."
-      : "Consulta tus próximas sesiones y habla con tu entrenador.";
+      : admin ? "Crea y gestiona las cuentas de acceso de tus clientes."
+        : "Consulta tus próximas sesiones y habla con tu entrenador.";
     elements.dashboard.classList.toggle("is-trainer", trainer);
     elements.trainerOverview.hidden = !trainer;
+    elements.adminUserPanel.hidden = !admin;
+    elements.dashboardGrid.hidden = admin;
+    elements.adminClientStatus.textContent = "";
+    elements.adminClientStatus.classList.remove("is-error");
     elements.calendarEyebrow.textContent = trainer ? "Agenda del equipo" : "Planificación";
     elements.calendarTitle.textContent = trainer ? "Citas de clientes" : "Tus citas";
     elements.chatEyebrow.textContent = trainer ? "Comunicación con clientes" : "Seguimiento personal";
@@ -570,10 +581,12 @@ if (configured) {
 
     try {
       if (isTrainer()) await loadClients();
-      await loadAppointments();
-      if (isTrainer()) await loadTrainerInbox();
-      await loadMessages();
-      subscribeToUpdates();
+      if (!admin) {
+        await loadAppointments();
+        if (isTrainer()) await loadTrainerInbox();
+        await loadMessages();
+        subscribeToUpdates();
+      }
     } catch (loadError) {
       statusMessage(`No se pudo cargar el área de cliente: ${loadError.message}`, true);
     }
@@ -610,6 +623,45 @@ if (configured) {
       return;
     }
     statusMessage("Si la cuenta existe, recibirás un correo para restablecer la contraseña.");
+  });
+
+  elements.adminClientForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!elements.adminClientForm.reportValidity()) return;
+
+    const formData = new FormData(elements.adminClientForm);
+    const fullName = String(formData.get("full_name")).trim();
+    const email = String(formData.get("email")).trim().toLowerCase();
+    const password = String(formData.get("password"));
+    const submitButton = elements.adminClientForm.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    elements.adminClientStatus.textContent = "Creando cuenta…";
+    elements.adminClientStatus.classList.remove("is-error");
+
+    try {
+      const { error } = await supabase.functions.invoke("admin-create-client", {
+        body: { full_name: fullName, email, password },
+      });
+      if (error) {
+        let message = error.message;
+        if (error.context instanceof Response) {
+          try {
+            const details = await error.context.clone().json();
+            if (typeof details.error === "string") message = details.error;
+          } catch {
+            message = error.message;
+          }
+        }
+        throw new Error(message);
+      }
+      elements.adminClientForm.reset();
+      elements.adminClientStatus.textContent = `Cuenta creada para ${email}. Comparte la contraseña inicial de forma segura.`;
+    } catch (error) {
+      elements.adminClientStatus.textContent = `No se pudo crear la cuenta: ${error.message}`;
+      elements.adminClientStatus.classList.add("is-error");
+    } finally {
+      submitButton.disabled = false;
+    }
   });
 
   elements.passwordResetForm.addEventListener("submit", async (event) => {
