@@ -65,16 +65,14 @@ Deno.serve(async (request) => {
   try {
     const authClient = createClient(supabaseUrl, anonKey, {
       auth: { autoRefreshToken: false, persistSession: false },
+      global: { headers: { Authorization: `Bearer ${token}` } },
     });
     const { data: userData, error: userError } = await authClient.auth.getUser(token);
     if (userError || !userData.user) {
       return jsonResponse({ error: "La sesión no es válida. Vuelve a iniciar sesión." }, 401);
     }
 
-    const adminClient = createClient(supabaseUrl, serviceRoleKey, {
-      auth: { autoRefreshToken: false, persistSession: false },
-    });
-    const { data: profile, error: profileError } = await adminClient
+    const { data: profile, error: profileError } = await authClient
       .from("profiles")
       .select("role")
       .eq("id", userData.user.id)
@@ -87,6 +85,9 @@ Deno.serve(async (request) => {
       return jsonResponse({ error: "No tienes permiso para crear cuentas." }, 403);
     }
 
+    const adminClient = createClient(supabaseUrl, serviceRoleKey, {
+      auth: { autoRefreshToken: false, persistSession: false },
+    });
     const { error: createError } = await adminClient.auth.admin.createUser({
       email,
       password,
